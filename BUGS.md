@@ -1,0 +1,10 @@
+# Billing Module Bugs Fixed (`billing.py`)
+
+| # | Function | What goes wrong | Cause in code | Fix | How I found it |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `round_up_kg` | `round_up_kg(2.3)` returns `2` instead of `3` | Used `int(weight_kg)`, which truncates decimals downward instead of rounding up | Changed `int(weight_kg)` to `math.ceil(weight_kg)` | Starter test `test_round_up_kg_rounds_up` failed with `assert 2 == 3` |
+| 2 | `chargeable_weight` | `chargeable_weight(2, 40, 30, 20)` returns `2` instead of `5` | Used `min(actual_kg, volumetric)` instead of picking the higher weight | Changed `min(actual_kg, volumetric)` to `max(actual_kg, volumetric)` | `test_chargeable_weight_uses_higher` failed with `assert 2 == 5` |
+| 3 | `parse_amount` | `parse_amount("Rs 1,250")` crashes with `ValueError` | Stripped `"Rs"` and spaces, but left commas in `'1,250'` before calling `int()` | Added `.replace(",", "")` before `.strip()` | `test_parse_amount_handles_commas_and_spaces` raised `ValueError: invalid literal for int() with base 10: '1,250'` |
+| 4 | `discount_percent` | Exact slab thresholds `5000` and `20000` get the lower discount (`0%` and `5%`) | Used strict comparison `monthly_amount > minimum` instead of inclusive `>=` | Changed `>` to `>=` in the slab loop | `test_discount_percent_inclusive_slabs` failed on `5000` with `assert 0 == 5` |
+| 5 | `add_line` | Consecutive `add_line(...)` calls without `lines` share one accumulated list | Mutable default parameter `lines=[]` is created once at function definition | Changed default to `lines=None` and initialized `lines = []` inside the function | `test_add_line_independent_default_list` failed because `first` contained two items after the second call |
+| 6 | `invoice_total` | First invoice item is omitted from subtotal (`2500` instead of `5500`) | Loop `for i in range(1, len(lines)):` started at index `1` and skipped index `0` | Changed loop to `for line in lines: subtotal += line["amount"]` | `test_invoice_total_includes_all_lines` failed with `subtotal: 2500` instead of `5500` |
