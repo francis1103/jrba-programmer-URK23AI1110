@@ -1,41 +1,26 @@
 # AGENT_PROGRESS.md
 
 ## Current Phase
-Tasks 1, 2, and 3 implemented and verified locally. Blocked on Task 4 until the official JRBA Section 2 assessment document is provided.
+Local development, debugging, automated testing, and local submission artifacts complete. Ready for GitHub push, GitHub Actions verification, Demo Video recording, and manual Google Drive upload.
 
 ## Completed Work
-- Environment: Created `.venv` with Python 3.13.5 and installed `pytest 9.2.0`.
-- Datasets: Created `data/roads.csv` (15 edges) and `data/bookings.csv` (20 lines with line 8 blank).
-- Task 1: Implemented all 6 functions in `algorithms.py`, wrote `COMPLEXITY.md`, wrote and ran `bench.py`.
-- Task 2: Implemented `InvalidStatusError`, `Parcel`, `StandardParcel`, `ExpressParcel`, `FragileParcel`, `make_parcel`, and `Hub` in `models.py`; created editable UML diagram `docs/class_diagram.drawio` and rendered `docs/class_diagram.png`.
-- Task 3: Implemented `load_bookings` and `main` (`summary`, `export`, `route`) in `vps.py`.
+- **Task 1:** Implemented all 6 functions in `algorithms.py`, wrote `COMPLEXITY.md`, created and ran `bench.py`, and captured real terminal screenshot (`docs/bench_output.png`).
+- **Task 2:** Implemented `InvalidStatusError`, `Parcel`, `StandardParcel`, `ExpressParcel`, `FragileParcel`, `make_parcel`, and `Hub` in `models.py`; created UML class diagram (`docs/class_diagram.drawio`, `docs/class_diagram.png`).
+- **Task 3:** Implemented `load_bookings` and `main` (`summary`, `export`, `route`) in `vps.py`; verified all Check Yourself outputs and exit codes.
+- **Task 4:** Committed exact starter `billing.py` (`Add starter billing.py (with bugs)`) and starter tests (`Add starter tests`); isolated and fixed all 6 billing bugs across 6 separate `Fix:` commits; added comprehensive tests (`tests/test_vps.py`, 19 tests); created `BUGS.md` and `.github/workflows/tests.yml`.
+- **Task 5 / Docs:** Created `README.md`, `drive_upload/SP_URK23AI1110_Report.docx` (318 words excl. AI declaration), `drive_upload/SP_URK23AI1110_AI_Log.xlsx` (`AI_Log` tab, 6 entries + 3-line reflection), and `drive_upload/DEMO_SCRIPT.md`.
 
 ## Files Created or Modified
-- `requirements.txt`, `.gitignore`, `ASSESSMENT_REQUIREMENTS.md`, `AGENT_PROGRESS.md`
-- `data/roads.csv`, `data/bookings.csv`
-- `algorithms.py`, `COMPLEXITY.md`, `bench.py`
-- `models.py`, `docs/class_diagram.drawio`, `docs/class_diagram.png`
-- `vps.py`
+- Repo files: `algorithms.py`, `COMPLEXITY.md`, `bench.py`, `models.py`, `vps.py`, `billing.py`, `BUGS.md`, `README.md`, `requirements.txt`, `.gitignore`, `ASSESSMENT_REQUIREMENTS.md`, `AGENT_PROGRESS.md`, `data/roads.csv`, `data/bookings.csv`, `tests/test_vps.py`, `.github/workflows/tests.yml`, `docs/class_diagram.drawio`, `docs/class_diagram.png`, `docs/bench_output.png`.
+- Local Drive-upload files (excluded from Git via `.git/info/exclude`): `drive_upload/SP_URK23AI1110_Report.docx`, `drive_upload/SP_URK23AI1110_AI_Log.xlsx`, `drive_upload/DEMO_SCRIPT.md`.
 
-## Tests & Checks Executed
-- Task 1 checks: Verified `binary_search`, `merge_sort` (stability & non-mutation), `find_duplicates`, `top_k_heaviest`, `build_graph`, and `shortest_route` (`165 km` Tiruchirappalli -> Madurai, `(None, [])` to Rameswaram).
-- `bench.py`: Completed all 4 sizes (`1,000` to `1,000,000`) in ~2s total (`list`: `1.754543s`, `binary_search`: `0.001801s`, `set`: `0.000127s` at `n=1,000,000`).
-- Task 2 checks: Verified `billable_kg`, pricing formulas, `FragileParcel` inheritance, status transitions, `InvalidStatusError`, and `Hub` methods including `RETURNED` revenue exclusion.
-- Task 3 checks:
-  - `python vps.py summary data/bookings.csv` -> `Valid bookings: 11`, `Rejected rows: 7`, `Total charge: Rs 2085`, `By service: express=4, fragile=3, standard=4` (exit `0`), rejected lines `[5, 9, 10, 12, 13, 18, 20]`.
-  - `python vps.py export data/bookings.csv out/report.json` -> `Wrote out/report.json (11 parcels)` (exit `0`).
-  - `python vps.py route Tiruchirappalli Madurai` -> `Tiruchirappalli -> Dindigul -> Madurai (165 km)` (exit `0`).
-  - `python vps.py route Tiruchirappalli Rameswaram` -> `No route from Tiruchirappalli to Rameswaram` (exit `0`).
-  - `python vps.py route Trichy Madurai` -> `Error: Unknown town: Trichy` on stderr (exit `1`).
-  - `python vps.py route Tiruchirappalli Madurai --roads missing.csv` -> `Error: file not found: missing.csv` on stderr (exit `1`).
+## Tests Executed & Actual Results
+- `.\.venv\Scripts\python.exe -m pytest -v`: **19 passed in 0.12s** (0 failed, 0 skipped).
+- `.\.venv\Scripts\python.exe bench.py`: finished in ~2s (`n=1,000,000`: `list` `1.777187s`, `binary_search` `0.001718s`, `set` `0.000133s`).
+- CLI verification (`vps.py`): `summary` (`11` valid, `7` rejected, `Rs 2085`, `express=4, fragile=3, standard=4`), `export` (`Wrote out/report.json (11 parcels)`), `route` (`165 km`, `No route from Tiruchirappalli to Rameswaram` exit 0, `Unknown town: Trichy` exit 1, `file not found: missing.csv` exit 1).
 
-## Remaining Tasks
-- **Blocked on Official Document:** Obtain exact starter `billing.py` (with 6 bugs) and starter tests, commit `Add starter billing.py (with bugs)`, fix each bug across 6 `Fix:` commits, write `BUGS.md`, and complete `tests/test_vps.py`.
-- Cross-check Task 1 `top_k_heaviest` heavy parcel dataset and Task 1/2/3 Check Yourself examples against the official document.
-- Add `.github/workflows/tests.yml` and `README.md`.
-- Generate `SP_URK23AI1110_Report.docx`, `SP_URK23AI1110_AI_Log.xlsx`, and Demo Video script locally for manual upload.
-- Push to GitHub after your approval and verify GitHub Actions green run.
-
-## Decisions / Inputs Needed from User
-1. **Official JRBA Section 2 Assessment Document** (needed for Task 4 starter `billing.py` and starter tests, plus Task 1–3 Check Yourself verification).
-   - Recorded student details: Name = `francisrubex`, College Code = `777` (`JRBA_Programmer_777_URK23AI1110_francisrubex`).
+## Remaining Tasks (Manual / Approval Required)
+1. Push local `main` branch (`git push -u origin main`) to GitHub and verify the repository is public and GitHub Actions passes green.
+2. Take a screenshot of the passing GitHub Actions run and paste it under Heading 4 (`4. Bug Fix Summary`) of `SP_URK23AI1110_Report.docx` (or convert to Google Doc in Drive and paste it there).
+3. Record the demo video (`SP_URK23AI1110_Demo.mp4`, under 3 minutes) following `drive_upload/DEMO_SCRIPT.md`.
+4. Upload the 3 files to Google Drive folder `JRBA_Programmer_777_URK23AI1110_francisrubex` with sharing set to **Anyone with the link – Viewer**, then submit the college Google Form.
