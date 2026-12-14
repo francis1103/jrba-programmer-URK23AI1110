@@ -141,3 +141,50 @@ def make_parcel(parcel_id, sender, destination, weight_kg, service):
         raise ValueError(f"Unknown service: {cleaned}")
     return parcel_cls(parcel_id, sender, destination, weight_kg)
 
+
+class Hub:
+    """Courier hub managing booked parcels indexed by parcel_id."""
+
+    def __init__(self, name):
+        self.name = name
+        self._parcels = {}
+
+    def add(self, parcel):
+        """Add a parcel to the hub, rejecting duplicate parcel IDs."""
+        if parcel.parcel_id in self._parcels:
+            raise ValueError(f"Duplicate parcel id: {parcel.parcel_id}")
+        self._parcels[parcel.parcel_id] = parcel
+
+    def find(self, parcel_id):
+        """Return the parcel with parcel_id, or None if not found."""
+        return self._parcels.get(parcel_id)
+
+    def parcels_for(self, destination):
+        """Return parcels matching destination in insertion order."""
+        target = destination.strip() if isinstance(destination, str) else destination
+        return [
+            parcel for parcel in self._parcels.values() if parcel.destination == target
+        ]
+
+    def count_by_status(self):
+        """Return a dictionary mapping each present status to its parcel count."""
+        counts = {}
+        for parcel in self._parcels.values():
+            counts[parcel.status] = counts.get(parcel.status, 0) + 1
+        return counts
+
+    def total_revenue(self):
+        """Return the sum of charges for all parcels not marked RETURNED."""
+        return sum(
+            parcel.charge()
+            for parcel in self._parcels.values()
+            if parcel.status != "RETURNED"
+        )
+
+    def __len__(self):
+        return len(self._parcels)
+
+    def __iter__(self):
+        return iter(self._parcels.values())
+
+
