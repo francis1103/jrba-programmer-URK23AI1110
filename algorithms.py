@@ -53,3 +53,27 @@ def merge_sort(items, key=None):
     left_sorted = merge_sort(items[:mid], key=key)
     right_sorted = merge_sort(items[mid:], key=key)
     return _merge(left_sorted, right_sorted, key)
+
+
+def find_duplicates(ids):
+    """Return each duplicated ID once in ascending alphabetical order."""
+    seen = set()
+    duplicates = set()
+
+    for item_id in ids:
+        if item_id in seen:
+            duplicates.add(item_id)
+        else:
+            seen.add(item_id)
+
+    return sorted(duplicates)
+
+
+def top_k_heaviest(parcels, k):
+    """Return the k heaviest parcel IDs, breaking weight ties by smaller ID."""
+    if k <= 0 or not parcels:
+        return []
+
+    ranked = sorted(parcels, key=lambda parcel: (-parcel[1], parcel[0]))
+    return [parcel_id for parcel_id, _weight in ranked[:k]]
+
