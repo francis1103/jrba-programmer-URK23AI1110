@@ -11,6 +11,12 @@ class Parcel:
     """Base parcel entity with validation, billable weight, and serialization."""
 
     service = "parcel"
+    _NEXT_STATUS = {
+        "BOOKED": "IN_TRANSIT",
+        "IN_TRANSIT": "OUT_FOR_DELIVERY",
+        "OUT_FOR_DELIVERY": "DELIVERED",
+    }
+    _RETURNABLE_STATUSES = {"IN_TRANSIT", "OUT_FOR_DELIVERY"}
 
     def __init__(self, parcel_id, sender, destination, weight_kg):
         if (
@@ -52,6 +58,23 @@ class Parcel:
     def billable_kg(self):
         """Return weight rounded upward to the next whole kg, minimum 1."""
         return max(1, math.ceil(self.weight_kg))
+
+    def advance(self):
+        """Advance parcel to the next delivery stage or raise InvalidStatusError."""
+        next_status = self._NEXT_STATUS.get(self.status)
+        if next_status is None:
+            raise InvalidStatusError(f"Cannot advance parcel from status {self.status}")
+        self.status = next_status
+        self.history.append(self.status)
+        return self.status
+
+    def mark_returned(self):
+        """Mark parcel as RETURNED when in transit or out for delivery."""
+        if self.status not in self._RETURNABLE_STATUSES:
+            raise InvalidStatusError(f"Cannot return parcel from status {self.status}")
+        self.status = "RETURNED"
+        self.history.append(self.status)
+        return self.status
 
     def charge(self):
         """Return the delivery charge for this parcel."""
