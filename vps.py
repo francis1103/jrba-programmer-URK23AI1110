@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 
+from algorithms import build_graph, shortest_route
 from models import Hub, make_parcel
 
 
@@ -91,6 +92,44 @@ def _cmd_export(bookings_path, output_path):
     return 0
 
 
+def _load_roads(roads_path):
+    """Read (from, to, km) tuples from a roads CSV file."""
+    rows = []
+    with open(roads_path, mode="r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            km_text = row["km"].strip()
+            try:
+                km = int(km_text)
+            except ValueError:
+                km = float(km_text)
+            rows.append((row["from"].strip(), row["to"].strip(), km))
+    return rows
+
+
+def _cmd_route(origin, destination, roads_path):
+    """Find and print the shortest route between two towns."""
+    try:
+        rows = _load_roads(roads_path)
+    except OSError:
+        print(f"Error: file not found: {roads_path}", file=sys.stderr)
+        return 1
+
+    graph = build_graph(rows)
+    try:
+        total_km, path = shortest_route(graph, origin, destination)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    if total_km is None:
+        print(f"No route from {origin} to {destination}")
+        return 0
+
+    print(f"{' -> '.join(path)} ({total_km} km)")
+    return 0
+
+
 def build_parser():
     """Create the CLI argument parser."""
     parser = argparse.ArgumentParser(
@@ -110,6 +149,17 @@ def build_parser():
     export_parser.add_argument("bookings", help="Path to bookings CSV file")
     export_parser.add_argument("output", help="Path to output JSON file")
 
+    route_parser = subparsers.add_parser(
+        "route", help="Find shortest route between two towns"
+    )
+    route_parser.add_argument("origin", help="Starting town")
+    route_parser.add_argument("destination", help="Destination town")
+    route_parser.add_argument(
+        "--roads",
+        default="data/roads.csv",
+        help="Path to roads CSV file (default: data/roads.csv)",
+    )
+
     return parser
 
 
@@ -122,6 +172,8 @@ def main(argv=None):
         return _cmd_summary(args.bookings)
     if args.command == "export":
         return _cmd_export(args.bookings, args.output)
+    if args.command == "route":
+        return _cmd_route(args.origin, args.destination, args.roads)
 
     return 1
 
