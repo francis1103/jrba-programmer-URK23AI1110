@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import json
+from pathlib import Path
 import sys
 
 from models import Hub, make_parcel
@@ -66,6 +68,29 @@ def _cmd_summary(bookings_path):
     return 0
 
 
+def _cmd_export(bookings_path, output_path):
+    """Export valid parcels and rejected rows to a JSON report file."""
+    try:
+        hub, rejected = load_bookings(bookings_path)
+    except OSError:
+        print(f"Error: file not found: {bookings_path}", file=sys.stderr)
+        return 1
+
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "valid_count": len(hub),
+        "rejected": rejected,
+        "total_charge": hub.total_revenue(),
+        "parcels": [parcel.to_dict() for parcel in hub],
+    }
+    with open(target, mode="w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+
+    print(f"Wrote {output_path} ({len(hub)} parcels)")
+    return 0
+
+
 def build_parser():
     """Create the CLI argument parser."""
     parser = argparse.ArgumentParser(
@@ -79,6 +104,12 @@ def build_parser():
     )
     summary_parser.add_argument("bookings", help="Path to bookings CSV file")
 
+    export_parser = subparsers.add_parser(
+        "export", help="Export valid bookings and rejections to JSON"
+    )
+    export_parser.add_argument("bookings", help="Path to bookings CSV file")
+    export_parser.add_argument("output", help="Path to output JSON file")
+
     return parser
 
 
@@ -89,6 +120,8 @@ def main(argv=None):
 
     if args.command == "summary":
         return _cmd_summary(args.bookings)
+    if args.command == "export":
+        return _cmd_export(args.bookings, args.output)
 
     return 1
 
