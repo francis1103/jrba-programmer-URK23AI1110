@@ -74,3 +74,47 @@ class Parcel:
             f"sender={self.sender!r}, destination={self.destination!r}, "
             f"weight_kg={self.weight_kg!r}, status={self.status!r})"
         )
+
+
+class StandardParcel(Parcel):
+    """Standard parcel service: Rs 40 base + Rs 20 per billable kg."""
+
+    service = "standard"
+
+    def charge(self):
+        return 40 + 20 * self.billable_kg()
+
+
+class ExpressParcel(Parcel):
+    """Express parcel service: Rs 60 base + Rs 30 per billable kg."""
+
+    service = "express"
+
+    def charge(self):
+        return 60 + 30 * self.billable_kg()
+
+
+class FragileParcel(StandardParcel):
+    """Fragile parcel service: StandardParcel charge plus Rs 25 handling fee."""
+
+    service = "fragile"
+
+    def charge(self):
+        return super().charge() + 25
+
+
+SERVICE_CLASSES = {
+    "standard": StandardParcel,
+    "express": ExpressParcel,
+    "fragile": FragileParcel,
+}
+
+
+def make_parcel(parcel_id, sender, destination, weight_kg, service):
+    """Create a parcel subclass instance based on case-insensitive service name."""
+    cleaned = service.strip() if isinstance(service, str) else str(service)
+    parcel_cls = SERVICE_CLASSES.get(cleaned.lower())
+    if parcel_cls is None:
+        raise ValueError(f"Unknown service: {cleaned}")
+    return parcel_cls(parcel_id, sender, destination, weight_kg)
+
