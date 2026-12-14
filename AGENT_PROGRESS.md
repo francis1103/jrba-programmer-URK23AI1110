@@ -38,4 +38,4 @@ Tasks 1, 2, and 3 implemented and verified locally. Blocked on Task 4 until the 
 
 ## Decisions / Inputs Needed from User
 1. **Official JRBA Section 2 Assessment Document** (needed for Task 4 starter `billing.py` and starter tests, plus Task 1–3 Check Yourself verification).
-2. **Your Name and College Code** for `JRBA_Programmer_<CollegeCode>_URK23AI1110_<YourName>` and the local Report / AI Log files.
+   - Recorded student details: Name = `francisrubex`, College Code = `777` (`JRBA_Programmer_777_URK23AI1110_francisrubex`).

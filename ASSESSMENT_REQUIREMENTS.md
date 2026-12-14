@@ -13,7 +13,7 @@
 - [ ] Exact printed output format for `vps.py route <from> <to>` when a route exists
 - [ ] Exact starter `billing.py` code (with the 6 bugs) for mandatory commit `Add starter billing.py (with bugs)`
 - [ ] Exact starter test code for `tests/test_vps.py`
-- [ ] Student Name and College Code for Google Drive folder `JRBA_Programmer_<CollegeCode>_URK23AI1110_<YourName>`
+- [x] Student Name and College Code for Google Drive folder `JRBA_Programmer_777_URK23AI1110_francisrubex`
 
 ---
 
@@ -51,7 +51,7 @@
 
 ## Task 5 – Git, GitHub Actions, Report, AI Log, Demo Video & Submission [25 Marks]
 - [ ] `.github/workflows/tests.yml` matching official spec, green run on GitHub Actions
-- [ ] `README.md` with setup, commands table (`Command | Purpose | Exit code`), tests, CI info
+- [x] `README.md` with setup, commands table (`Command | Purpose | Exit code`), tests, CI info
 - [ ] `SP_URK23AI1110_Report.docx` (200–400 words excl. AI declaration, 6 exact headings, real screenshots + class diagram)
 - [ ] `SP_URK23AI1110_AI_Log.xlsx` (`AI_Log` tab, >= 6 genuine entries + 3-line reflection)
 - [ ] Demo video script & checklist (target 2m30s–2m55s)
