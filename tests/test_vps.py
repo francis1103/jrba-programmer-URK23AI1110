@@ -225,6 +225,7 @@ def test_hub_operations_and_returned_revenue():
     assert hub.count_by_status() == {"BOOKED": 2, "RETURNED": 1}
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 def test_load_bookings_and_export_command(tmp_path, capsys):
     hub, rejected = vps.load_bookings("data/bookings.csv")
     assert len(hub) == 11

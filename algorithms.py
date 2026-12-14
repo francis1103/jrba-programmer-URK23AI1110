@@ -46,6 +46,7 @@ def _merge(left, right, key_func):
     return merged
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 def merge_sort(items, key=None):
     """Return a new ascending sorted list without modifying items (stable)."""
     if len(items) <= 1:
@@ -89,6 +90,7 @@ def build_graph(rows):
     return graph
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 def shortest_route(graph, start, end):
     """Find the shortest route between start and end using Dijkstra's algorithm."""
     if start not in graph:

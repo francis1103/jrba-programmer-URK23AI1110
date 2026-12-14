@@ -117,6 +117,7 @@ class ExpressParcel(Parcel):
         return 60 + 30 * self.billable_kg()
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 class FragileParcel(StandardParcel):
     """Fragile parcel service: StandardParcel charge plus Rs 25 handling fee."""
 
@@ -142,6 +143,7 @@ def make_parcel(parcel_id, sender, destination, weight_kg, service):
     return parcel_cls(parcel_id, sender, destination, weight_kg)
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 class Hub:
     """Courier hub managing booked parcels indexed by parcel_id."""
 

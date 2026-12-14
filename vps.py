@@ -10,6 +10,7 @@ from algorithms import build_graph, shortest_route
 from models import Hub, make_parcel
 
 
+# AI-assisted (Gemini), reviewed and tested by me.
 def load_bookings(path):
     """Load parcel bookings from a CSV file into a Hub, collecting rejected rows."""
     hub = Hub("Vaigai Hub")
